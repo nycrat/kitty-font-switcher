@@ -8,7 +8,12 @@ struct Font<'a> {
 }
 
 fn main() {
-    let fonts_file_path = std::format!("{}/.config/fonts.json", std::env::var("HOME").unwrap());
+    let config_dir = std::format!(
+        "{}/.config",
+        std::env::var("HOME").expect("$HOME env variable not set.")
+    );
+
+    let fonts_file_path = std::format!("{}/fonts.json", config_dir);
     let fonts_file =
         std::fs::read_to_string(fonts_file_path).expect("Could not open ~/.config/fonts.json");
     let fonts: Vec<Font> =
@@ -16,8 +21,8 @@ fn main() {
 
     let rev = std::env::args().nth(1).unwrap_or_default() == "-d";
 
-    let config_file_path = "/Users/avah/.config/kitty/font.conf";
-    let config_file_contents = std::fs::read_to_string(config_file_path).unwrap();
+    let config_file_path = std::format!("{}/kitty/font.conf", config_dir);
+    let config_file_contents = std::fs::read_to_string(&config_file_path).unwrap();
     let font_index: usize = config_file_contents
         .split_once("\n")
         .unwrap()
