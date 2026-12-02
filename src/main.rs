@@ -31,15 +31,8 @@ fn main() {
     let config_file_path = &std::format!("{}/kitty/font.conf", config_dir);
     let config_file_contents = std::fs::read_to_string(config_file_path)
         .expect(&std::format!("Could not open {}.", config_file_path));
-    let font_index: usize = config_file_contents
-        .split_once("\n")
-        .unwrap()
-        .0
-        .split_once(" ")
-        .unwrap()
-        .1
-        .parse()
-        .unwrap();
+    let current_font = serde_kitty::from_str(&config_file_contents).unwrap();
+    let font_index = current_font.index.unwrap();
 
     let new_font_index = if args.decrement {
         (font_index - 1 + fonts.len()) % fonts.len()
